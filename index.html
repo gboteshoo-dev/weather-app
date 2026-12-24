@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A clean weather dashboard showing current conditions and a seven-day forecast."
+    />
+    <title>SkyCast | Weather Forecast</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="weather-app">
+      <header class="app-header">
+        <a class="brand" href="#" aria-label="SkyCast home">
+          <span class="brand-icon" aria-hidden="true">✦</span>
+          <span>SkyCast</span>
+        </a>
+        <p class="header-note">A little clarity for your day.</p>
+      </header>
+
+      <section class="search-section" aria-labelledby="search-heading">
+        <div>
+          <p class="eyebrow">WEATHER UPDATE</p>
+          <h1 id="search-heading">Find your forecast</h1>
+        </div>
+        <form class="search-form" id="search-form">
+          <label class="visually-hidden" for="city-search"
+            >Enter a city name</label
+          >
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            id="city-search"
+            name="city"
+            type="text"
+            placeholder="Search city..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit">
+            Search <span aria-hidden="true">→</span>
+          </button>
+        </form>
+        <p
+          class="search-message"
+          id="search-message"
+          role="status"
+          aria-live="polite"
+        >
+          Showing sample weather for Lagos, Nigeria.
+        </p>
+      </section>
+
+      <section class="current-section" aria-labelledby="current-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">RIGHT NOW</p>
+            <h2 id="current-heading">Current weather</h2>
+          </div>
+          <span class="updated-label">Sample data · Today</span>
+        </div>
+
+        <article class="current-card">
+          <div class="current-main">
+            <div>
+              <p class="location-label">CURRENT LOCATION</p>
+              <h3 class="city-name" id="city-name">Lagos, Nigeria</h3>
+              <p class="weather-description" id="weather-description">
+                Partly cloudy
+              </p>
+            </div>
+            <div class="temperature-wrap">
+              <span class="weather-icon" id="current-icon" aria-hidden="true"
+                >⛅</span
+              >
+              <p class="current-temp">
+                <span id="current-temperature">29</span
+                ><span class="degree">°</span>
+              </p>
+            </div>
+          </div>
+          <div class="current-details">
+            <div class="detail-item">
+              <span class="detail-icon" aria-hidden="true">💨</span>
+              <div>
+                <p class="detail-label">Wind speed</p>
+                <p class="detail-value" id="wind-speed">12 km/h</p>
+              </div>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon" aria-hidden="true">💧</span>
+              <div>
+                <p class="detail-label">Humidity</p>
+                <p class="detail-value" id="humidity">74%</p>
+              </div>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon" aria-hidden="true">🌡️</span>
+              <div>
+                <p class="detail-label">Feels like</p>
+                <p class="detail-value" id="feels-like">32°</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="forecast-section" aria-labelledby="forecast-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PLAN AHEAD</p>
+            <h2 id="forecast-heading">7-day forecast</h2>
+          </div>
+          <span class="updated-label">This week</span>
+        </div>
+        <div class="forecast-row" id="forecast-row">
+          <article class="forecast-card">
+            <p class="forecast-day">Mon</p>
+            <span class="forecast-icon" aria-hidden="true">☀️</span>
+            <p class="forecast-condition">Sunny</p>
+            <p class="forecast-temperatures">
+              <strong>31°</strong><span>25°</span>
+            </p>
+          </article>
+          <article class="forecast-card">
+            <p class="forecast-day">Tue</p>
+            <span class="forecast-icon" aria-hidden="true">⛅</span>
+            <p class="forecast-condition">Cloudy</p>
+            <p class="forecast-temperatures">
+              <strong>29°</strong><span>24°</span>
+            </p>
+          </article>
+          <article class="forecast-card">
+            <p class="forecast-day">Wed</p>
+            <span class="forecast-icon" aria-hidden="true">🌧️</span>
+            <p class="forecast-condition">Rain</p>
+            <p class="forecast-temperatures">
+              <strong>27°</strong><span>23°</span>
+            </p>
+          </article>
+          <article class="forecast-card">
+            <p class="forecast-day">Thu</p>
+            <span class="forecast-icon" aria-hidden="true">🌦️</span>
+            <p class="forecast-condition">Showers</p>
+            <p class="forecast-temperatures">
+              <strong>28°</strong><span>23°</span>
+            </p>
+          </article>
+          <article class="forecast-card">
+            <p class="forecast-day">Fri</p>
+            <span class="forecast-icon" aria-hidden="true">☀️</span>
+            <p class="forecast-condition">Sunny</p>
+            <p class="forecast-temperatures">
+              <strong>32°</strong><span>25°</span>
+            </p>
+          </article>
+          <article class="forecast-card">
+            <p class="forecast-day">Sat</p>
+            <span class="forecast-icon" aria-hidden="true">⛅</span>
+            <p class="forecast-condition">Cloudy</p>
+            <p class="forecast-temperatures">
+              <strong>30°</strong><span>24°</span>
+            </p>
+          </article>
+          <article class="forecast-card">
+            <p class="forecast-day">Sun</p>
+            <span class="forecast-icon" aria-hidden="true">🌤️</span>
+            <p class="forecast-condition">Clear</p>
+            <p class="forecast-temperatures">
+              <strong>31°</strong><span>25°</span>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <p>Made with <span aria-label="love">♥</span> · SkyCast Weather</p>
+        <p>Demo project · Sample weather data</p>
+      </footer>
+    </main>
+  </body>
+</html>
