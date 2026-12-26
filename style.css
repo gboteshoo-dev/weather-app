@@ -20,6 +20,19 @@ body {
   background: var(--page-bg);
   color: var(--text);
   font-family: "DM Sans", Arial, sans-serif;
+  transition: background-color 0.5s ease;
+}
+
+body.weather-sunny {
+  background-color: #fff8e7;
+}
+
+body.weather-cloudy {
+  background-color: #edf2f7;
+}
+
+body.weather-rainy {
+  background-color: #e8f1fb;
 }
 
 button,
@@ -157,6 +170,26 @@ h2 {
   color: var(--muted);
   font-size: 0.78rem;
   text-align: right;
+}
+
+.unit-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--primary);
+  background: var(--surface);
+  box-shadow: 0 8px 25px rgba(35, 73, 120, 0.04);
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.unit-toggle:hover {
+  background: var(--primary);
+  color: var(--surface);
 }
 
 .section-heading {
