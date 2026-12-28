@@ -32,36 +32,50 @@
           <p class="eyebrow">WEATHER UPDATE</p>
           <h1>Find your forecast</h1>
         </div>
-        <form class="search-form" id="search-form">
-          <label class="visually-hidden" for="city-search"
-            >Enter a city name</label
-          ><span class="search-icon" aria-hidden="true">⌕</span
-          ><input
-            id="city-search"
-            name="city"
-            type="text"
-            placeholder="Search city..."
-            autocomplete="off"
-          /><button type="submit">
-            Search <span aria-hidden="true">→</span>
+        <div class="search-tools">
+          <form class="search-form" id="search-form">
+            <label class="visually-hidden" for="city-search"
+              >Enter a city name</label
+            >
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              id="city-search"
+              name="city"
+              type="text"
+              placeholder="Search any city..."
+              autocomplete="off"
+            />
+            <button id="search-button" type="submit">
+              Search <span aria-hidden="true">→</span>
+            </button>
+          </form>
+          <button class="location-button" id="location-button" type="button">
+            ◎ Use my location
           </button>
-        </form>
+        </div>
       </section>
+
       <p
         class="search-message"
         id="search-message"
         role="status"
         aria-live="polite"
       >
-        Showing sample weather for Lagos, Nigeria.
+        Search for a city to see live weather.
       </p>
+
       <section class="current-section">
         <div class="section-heading">
           <div>
             <p class="eyebrow">RIGHT NOW</p>
             <h2>Current weather</h2>
           </div>
-          <button class="unit-toggle" id="unit-toggle" type="button">
+          <button
+            class="unit-toggle"
+            id="unit-toggle"
+            type="button"
+            aria-label="Switch temperature unit"
+          >
             Show °F
           </button>
         </div>
@@ -69,17 +83,17 @@
           <div class="current-main">
             <div>
               <p class="location-label">CURRENT LOCATION</p>
-              <h3 class="city-name" id="city-name">Lagos, Nigeria</h3>
+              <h3 class="city-name" id="city-name">Search for a city</h3>
               <p class="weather-description" id="weather-description">
-                Partly cloudy
+                Live conditions will appear here
               </p>
             </div>
             <div class="temperature-wrap">
               <span class="weather-icon" id="current-icon" aria-hidden="true"
-                >⛅</span
+                >🌤️</span
               >
               <p class="current-temp">
-                <span id="current-temperature">29</span
+                <span id="current-temperature">--</span
                 ><span class="degree" id="current-unit">°C</span>
               </p>
             </div>
@@ -89,41 +103,42 @@
               <span class="detail-icon">💨</span>
               <div>
                 <p class="detail-label">Wind speed</p>
-                <p class="detail-value" id="wind-speed">12 km/h</p>
+                <p class="detail-value" id="wind-speed">--</p>
               </div>
             </div>
             <div class="detail-item">
               <span class="detail-icon">💧</span>
               <div>
                 <p class="detail-label">Humidity</p>
-                <p class="detail-value" id="humidity">74%</p>
+                <p class="detail-value" id="humidity">--</p>
               </div>
             </div>
             <div class="detail-item">
               <span class="detail-icon">🌡️</span>
               <div>
-                <p class="detail-label">Feels like</p>
+                <p class="detail-label">Temperature</p>
                 <p class="detail-value">
-                  <span id="feels-like">32</span><span id="feels-unit">°C</span>
+                  <span id="feels-like">--</span><span id="feels-unit">°C</span>
                 </p>
               </div>
             </div>
           </div>
         </article>
       </section>
+
       <section class="forecast-section">
         <div class="section-heading">
           <div>
             <p class="eyebrow">PLAN AHEAD</p>
             <h2>7-day forecast</h2>
           </div>
-          <span class="updated-label">This week</span>
+          <span class="updated-label">Live forecast</span>
         </div>
         <div class="forecast-row" id="forecast-row"></div>
       </section>
       <footer class="app-footer">
         <p>Made with <span>♥</span> · SkyCast Weather</p>
-        <p>Demo project · Sample weather data</p>
+        <p>Live data by Open-Meteo</p>
       </footer>
     </main>
   </body>

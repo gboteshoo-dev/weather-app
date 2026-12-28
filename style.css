@@ -20,19 +20,6 @@ body {
   background: var(--page-bg);
   color: var(--text);
   font-family: "DM Sans", Arial, sans-serif;
-  transition: background-color 0.5s ease;
-}
-
-body.weather-sunny {
-  background-color: #fff8e7;
-}
-
-body.weather-cloudy {
-  background-color: #edf2f7;
-}
-
-body.weather-rainy {
-  background-color: #e8f1fb;
 }
 
 button,
@@ -430,5 +417,59 @@ h2 {
   }
   .app-footer {
     flex-direction: column;
+  }
+}
+
+body {
+  transition: background-color 450ms ease;
+}
+body.weather-sunny {
+  background-color: #fff8e7;
+}
+body.weather-cloudy {
+  background-color: #edf2f7;
+}
+body.weather-rainy {
+  background-color: #e8f1fb;
+}
+
+.search-tools {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 9px;
+  width: min(430px, 100%);
+}
+.search-tools .search-form {
+  width: 100%;
+}
+.search-form button:disabled,
+.location-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.location-button {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: var(--primary-dark);
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.location-button:hover {
+  background: white;
+}
+.unit-toggle {
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .search-tools {
+    align-items: stretch;
+    width: 100%;
+  }
+  .location-button {
+    align-self: flex-start;
   }
 }
