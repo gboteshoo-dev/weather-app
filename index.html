@@ -3,11 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="A clean weather dashboard showing current conditions and a seven-day forecast."
-    />
-    <title>SkyCast | Weather Forecast</title>
+    <meta name="theme-color" content="#f3f7fb" />
+    <title>SkyCast | Live Weather Forecast</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -27,10 +24,10 @@
         <p class="header-note">A little clarity for your day.</p>
       </header>
 
-      <section class="search-section" aria-labelledby="search-heading">
+      <section class="search-section" aria-labelledby="page-title">
         <div>
           <p class="eyebrow">WEATHER UPDATE</p>
-          <h1>Find your forecast</h1>
+          <h1 id="page-title">Find your forecast</h1>
         </div>
         <div class="search-tools">
           <form class="search-form" id="search-form">
@@ -41,7 +38,7 @@
             <input
               id="city-search"
               name="city"
-              type="text"
+              type="search"
               placeholder="Search any city..."
               autocomplete="off"
             />
@@ -64,11 +61,26 @@
         Search for a city to see live weather.
       </p>
 
-      <section class="current-section">
+      <section class="favorites-section" aria-labelledby="favorites-title">
+        <div class="favorites-heading">
+          <div>
+            <p class="eyebrow">YOUR SHORTLIST</p>
+            <h2 id="favorites-title">Favourite cities</h2>
+          </div>
+          <span class="favorites-count" id="favorites-count">0 saved</span>
+        </div>
+        <div class="favorites-list" id="favorites-list">
+          <p class="empty-favorites" id="empty-favorites">
+            Your saved cities will appear here.
+          </p>
+        </div>
+      </section>
+
+      <section class="current-section" aria-labelledby="current-title">
         <div class="section-heading">
           <div>
             <p class="eyebrow">RIGHT NOW</p>
-            <h2>Current weather</h2>
+            <h2 id="current-title">Current weather</h2>
           </div>
           <button
             class="unit-toggle"
@@ -81,9 +93,19 @@
         </div>
         <article class="current-card">
           <div class="current-main">
-            <div>
+            <div class="current-place">
               <p class="location-label">CURRENT LOCATION</p>
-              <h3 class="city-name" id="city-name">Search for a city</h3>
+              <div class="city-title-row">
+                <h3 class="city-name" id="city-name">Search for a city</h3>
+                <button
+                  class="save-city-button"
+                  id="save-city-button"
+                  type="button"
+                  disabled
+                >
+                  ＋ Save city
+                </button>
+              </div>
               <p class="weather-description" id="weather-description">
                 Live conditions will appear here
               </p>
@@ -100,41 +122,39 @@
           </div>
           <div class="current-details">
             <div class="detail-item">
-              <span class="detail-icon">💨</span>
+              <span class="detail-icon" aria-hidden="true">💨</span>
               <div>
                 <p class="detail-label">Wind speed</p>
                 <p class="detail-value" id="wind-speed">--</p>
               </div>
             </div>
             <div class="detail-item">
-              <span class="detail-icon">💧</span>
+              <span class="detail-icon" aria-hidden="true">💧</span>
               <div>
                 <p class="detail-label">Humidity</p>
                 <p class="detail-value" id="humidity">--</p>
               </div>
             </div>
             <div class="detail-item">
-              <span class="detail-icon">🌡️</span>
+              <span class="detail-icon" aria-hidden="true">🌡️</span>
               <div>
                 <p class="detail-label">Temperature</p>
-                <p class="detail-value">
-                  <span id="feels-like">--</span><span id="feels-unit">°C</span>
-                </p>
+                <p class="detail-value" id="feels-like">--</p>
               </div>
             </div>
           </div>
         </article>
       </section>
 
-      <section class="forecast-section">
+      <section class="forecast-section" aria-labelledby="forecast-title">
         <div class="section-heading">
           <div>
             <p class="eyebrow">PLAN AHEAD</p>
-            <h2>7-day forecast</h2>
+            <h2 id="forecast-title">7-day forecast</h2>
           </div>
           <span class="updated-label">Live forecast</span>
         </div>
-        <div class="forecast-row" id="forecast-row"></div>
+        <div class="forecast-row" id="forecast-row" aria-live="polite"></div>
       </section>
       <footer class="app-footer">
         <p>Made with <span>♥</span> · SkyCast Weather</p>
